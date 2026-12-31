@@ -7,7 +7,8 @@ on:
     branches: [main]
 
 env:
-  IMAGE: ghcr.io/${{ github.repository }}
+  # Its own name: bee-portal:latest is still what the live shop runs.
+  IMAGE: ghcr.io/${{ github.repository }}/agent
 
 jobs:
   build:
