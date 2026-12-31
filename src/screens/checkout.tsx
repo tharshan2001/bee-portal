@@ -86,7 +86,7 @@ export function NewCustomer({ picking }: Routes['newCustomer']) {
     if (saving) return;
     const phoneNumber = form.phoneNumber.replace(/[\s-]/g, '').replace(/^(\+94|94)(?=\d{9}$)/, '0');
     const fail = (title: string) => { haptics.error(); toast.error(title); };
-    if (!form.firstName.trim() || !form.lastName.trim()) return fail('Add the first and last name');
+    if (!form.firstName.trim()) return fail('Add the first name');
     if (!/^0\d{9}$/.test(phoneNumber)) return fail('The phone number needs 10 digits, starting with 0');
     if (!form.district.trim()) return fail('Add the district');
 
@@ -117,7 +117,7 @@ export function NewCustomer({ picking }: Routes['newCustomer']) {
     <Screen back="New customer" footer={<Button title={picking ? 'Save and continue' : 'Save customer'} onClick={() => save()} loading={saving} />}>
       <form onSubmit={save} noValidate>
         <Field label="First name" autoComplete="off" autoCapitalize="words" {...field('firstName')} />
-        <Field label="Last name" autoComplete="off" autoCapitalize="words" {...field('lastName')} />
+        <Field label="Last name (optional)" autoComplete="off" autoCapitalize="words" {...field('lastName')} />
         <Field label="Phone number" type="tel" autoComplete="off" {...field('phoneNumber')} />
         <Field label="Street (optional)" autoComplete="off" {...field('street')} />
         <Field label="City (optional)" autoComplete="off" {...field('city')} />
